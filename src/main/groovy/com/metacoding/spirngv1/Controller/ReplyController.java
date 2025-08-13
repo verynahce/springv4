@@ -24,12 +24,12 @@ public class ReplyController {
         if(sessionUser == null){ throw new RuntimeException("로그인페이지로 가세요");}
         System.out.println("sessionUser"+ sessionUser);
 
-        replyService.댓글쓰기(reqDTO);
+        replyService.댓글쓰기(reqDTO,sessionUser);
         return "redirect:/board/" + reqDTO.getBoardId();
 
     }
     @PostMapping("/reply/{id}/delete")
-    public String delete(@PathVariable("id") int replyId){
+    public String delete(@PathVariable("id") Integer replyId){
 
         //id 확인
         User sessionUser = (User) session.getAttribute("sessionUser");;
@@ -37,7 +37,7 @@ public class ReplyController {
         System.out.println("sessionUser"+ sessionUser);
 
 
-        int boardId = replyService.댓글삭제(replyId,sessionUser);
+        Integer boardId = replyService.댓글삭제(replyId,sessionUser);
         System.out.println("삭제 id 값" + replyId);
         return "redirect:/board/" + boardId;
 

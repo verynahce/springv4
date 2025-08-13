@@ -29,7 +29,7 @@
         <div class="card-body">
             <form action="/reply/save" method="post">
                 <textarea class="form-control" rows="2" name="comment"></textarea>
-                <!-- 댓글등록 boardid 필요-->
+                <input type="hidden" name="boardId" value="{{model.id}}">
                 <div class="d-flex justify-content-end">
                     <button type="submit" class="btn mt-1" style="background-color: #999AA0; color: white;">
                         댓글등록

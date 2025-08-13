@@ -27,8 +27,11 @@ public class ReplyJpaRepository {
 
     }
 
-    public Optional<Reply> findById(int id) {
-        Reply reply = em.find(Reply.class, id);
+    public Optional<Reply> findByUserId(int userId ,int replyId) {
+        Query query = em.createQuery("select r from Reply r where r.user.id = :userId and r.id = :id");
+        query.setParameter("userId", userId);
+        query.setParameter("id", replyId);
+        Reply reply = (Reply)query.getSingleResult();
         return Optional.ofNullable(reply);
     }
 }
